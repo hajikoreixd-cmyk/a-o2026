@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tu 2026 en Resumen ✨ Quiz + Video para WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #050814;
+      --bg-1: #0c1328;
+      --gold: #f5cc66;
+      --gold-bright: #fff0b3;
+      --pink: #ff6b9d;
+      --cyan: #5ce1e6;
+      --green-wa: #25d366;
+      --text: #f8f6f0;
+      --muted: #b5bdd4;
+      --card: rgba(14, 21, 44, 0.78);
+      --border: rgba(245, 204, 102, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 107, 157, 0.14), transparent 40%),
+        radial-gradient(circle at 84% 20%, rgba(92, 225, 230, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(245, 204, 102, 0.14), transparent 46%),
+        linear-gradient(180deg, #070b1a 0%, #050814 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+    }
+
+    /* Marco vertical estilo Historia 9:16 */
+    .story-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: min(92vh, 800px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.7), 0 0 45px rgba(245, 204, 102, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Barras de progreso estilo Stories */
+    .stories-progress {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .progress-seg {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      transition: width 0.28s ease;
+    }
+
+    .progress-seg.done .progress-fill {
+      width: 100%;
+    }
+
+    .progress-seg.active .progress-fill {
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 204, 102, 0.12);
+      border: 1px solid rgba(245, 204, 102, 0.3);
+      color: var(--gold-bright);
+      font-weight: 600;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Pantallas */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Portada */
+    .intro-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .year-big {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff6cf 0%, #f5cc66 50%, #ff8fb1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .intro-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .chip {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e4e8f5;
+    }
+
+    /* Quiz */
+    .q-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 20px;
+      min-height: 62px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: auto;
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      border-radius: 18px;
+      padding: 15px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.32;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .opt-btn:hover {
+      background: rgba(245, 204, 102, 0.12);
+      border-color: rgba(245, 204, 102, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .opt-btn:active,
+    .opt-btn.selected {
+      transform: scale(0.97);
+      background: linear-gradient(135deg, rgba(245, 204, 102, 0.28), rgba(255, 107, 157, 0.22));
+      border-color: var(--gold);
+      box-shadow: 0 8px 22px rgba(245, 204, 102, 0.22);
+    }
+
+    /* Respuesta abierta personalizada */
+    .custom-answer-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px dashed rgba(92, 225, 230, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .custom-answer-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .custom-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .custom-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(5, 8, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .custom-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .custom-input::placeholder {
+      color: rgba(181, 189, 212, 0.55);
+    }
+
+    .custom-submit {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, #5ce1e6 0%, #3ab5c9 100%);
+      color: #04131c;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .custom-submit:active {
+      transform: scale(0.96);
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-ghost-sm {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+
+    .btn-ghost-sm:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Botones principales */
+    .btn-primary {
+      appearance: none;
+      border: none;
+      width: 100%;
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-family: inherit;
+      font-size: 1.04rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #161004;
+      background: linear-gradient(135deg, #ffe799 0%, #f5cc66 55%, #e6a32e 100%);
+      box-shadow: 0 12px 30px rgba(245, 204, 102, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(245, 204, 102, 0.42);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Pantalla de resultado y video */
+    .result-head {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .result-head h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .result-head p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .preview-frame {
+      position: relative;
+      width: 100%;
+      max-width: 265px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 204, 102, 0.38);
+      background: #040712;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .preview-frame canvas,
+    .preview-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-frame video {
+      display: none;
+    }
+
+    .render-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.58);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    .render-overlay.hidden {
+      display: none;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .render-bar-wrap {
+      width: 80%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .render-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      transition: width 0.15s linear;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-wa {
+      appearance: none;
+      border: none;
+      width: 100%;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(135deg, #25d366 0%, #159c48 100%);
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-wa:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-wa:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .btn-sec {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 11px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-sec:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(245, 204, 102, 0.48);
+    }
+
+    .btn-sec:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .wa-tip {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: rgba(12, 19, 40, 0.96);
+      border: 1px solid rgba(245, 204, 102, 0.45);
+      color: var(--gold-bright);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="story-shell">
+    <!-- Barras de progreso -->
+    <div class="stories-progress" id="progress-bars" aria-hidden="true"></div>
+
+    <!-- Barra superior -->
+    <div class="top-bar">
+      <span class="pill-tag">✨ 2026 Wrapped</span>
+      <button type="button" class="sound-btn" id="btn-sound" aria-pressed="true">🔊 Sonido: ON</button>
+    </div>
+
+    <!-- PANTALLA 1: INICIO -->
+    <section id="screen-intro" class="screen active">
+      <div class="intro-body">
+        <div class="year-big">2026</div>
+        <h1 class="intro-title">¿Cómo te fue este año?<br />Descúbrelo en modo meme</h1>
+        <p class="intro-desc">
+          Responde 10 preguntas rápidas con total sinceridad y genera al instante un <strong>video vertical (9:16)</strong> listo para subir a tu estado de WhatsApp con tu música favorita.
+        </p>
+        <div class="feature-chips">
+          <span class="chip">🎭 10 preguntas meme</span>
+          <span class="chip">🎬 Video 1080×1920</span>
+          <span class="chip">🎵 Música en WhatsApp</span>
+        </div>
+        <button type="button" class="btn-primary" id="btn-start">Empezar el Quiz 🚀</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <div class="q-counter" id="q-counter">Pregunta 1 de 10</div>
+      <h2 class="q-title" id="q-title"></h2>
+      <div class="options-list" id="options-list"></div>
+      <div class="custom-answer-box">
+        <div class="custom-answer-label">
+          <span>✍️ ¿Ninguna te convence? Escribe tu propia respuesta:</span>
+        </div>
+        <div class="custom-input-row">
+          <input type="text" id="custom-input" class="custom-input" maxlength="52" placeholder="Ej: Sobreviví a puro chisme y café..." autocomplete="off" />
+          <button type="button" id="btn-custom-submit" class="custom-submit">Usar →</button>
+        </div>
+      </div>
+      <div class="quiz-footer">
+        <button type="button" class="btn-ghost-sm" id="btn-prev">← Anterior</button>
+        <span id="q-hint">Toca una opción</span>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADO Y VIDEO -->
+    <section id="screen-result" class="screen">
+      <div class="result-head">
+        <h2 id="archetype-title">✨ Tu 2026 en Resumen</h2>
+        <p id="status-text">Generando tu video vertical (9:16)...</p>
+      </div>
+
+      <div class="preview-frame">
+        <canvas id="story-canvas" width="720" height="1280"></canvas>
+        <video id="result-video" controls autoplay loop playsinline muted></video>
+        <div class="render-overlay" id="render-overlay">
+          <div class="spinner"></div>
+          <div style="font-size:0.88rem;font-weight:600;" id="render-label">Creando video... 0%</div>
+          <div class="render-bar-wrap">
+            <div class="render-bar" id="render-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn-wa" id="btn-share-wa" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.57 3.84 1.65 5.45L2.4 22l4.71-1.23A10.02 10.02 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.43 1.34-1.99 1.41-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.32-5.07-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.17 1.43z"/>
+          </svg>
+          <span>Compartir en estado de WhatsApp</span>
+        </button>
+
+        <div class="btn-row-2">
+          <button type="button" class="btn-sec" id="btn-download-video" disabled>⬇️ Descargar Video</button>
+          <button type="button" class="btn-sec" id="btn-download-png">🖼️ Guardar Imagen</button>
+        </div>
+
+        <button type="button" class="btn-ghost-sm" id="btn-restart" style="margin-top:2px;">🔄 Volver a responder el quiz</button>
+      </div>
+
+      <p class="wa-tip">
+        💡 Al compartir en <strong>Estados de WhatsApp</strong>, usa el ícono de música arriba para elegir tu canción del buscador.
+      </p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // ==========================================================
+      // 1. BANCO DE 10 PREGUNTAS TIPO MEME (2026 -> 2027)
+      // ==========================================================
+      const QUESTIONS = [
+        {
+          tag: '01 · EL AÑO EN 1 FRASE',
+          question: '¿Cómo describirías tu 2026 en una frase?',
+          options: [
+            { text: 'Desarrollo de personaje (demasiado)', short: 'Desarrollo de personaje 💀', trait: 'chaos' },
+            { text: 'Sobreviví por puro milagro', short: 'Sobreviví de milagro 🙏', trait: 'survivor' },
+            { text: 'Estuvo god, no me quejo', short: 'Estuvo god ✨', trait: 'god' },
+            { text: 'Mejor ni hablemos de eso', short: 'Mejor ni hablemos 🤐', trait: 'chaos' }
+          ]
+        },
+        {
+          tag: '02 · MAYOR LOGRO',
+          question: '¿Cuál fue tu mayor logro este año?',
+          options: [
+            { text: 'No volver con quien no debía', short: 'No volví con mi ex 🚫', trait: 'god' },
+            { text: 'Terminar el año con salud (y casi dinero)', short: 'Con salud (casi dinero) 🩺', trait: 'survivor' },
+            { text: 'Dejar de procrastinar (al menos un día)', short: '1 día sin procrastinar ⚡', trait: 'chill' },
+            { text: 'Dormir 8 horas seguidas una vez', short: 'Dormí 8h una vez 😴', trait: 'survivor' }
+          ]
+        },
+        {
+          tag: '03 · FINANZAS',
+          question: 'Tu relación con el dinero en 2026:',
+          options: [
+            { text: 'Mente de tiburón (pero sin agua)', short: 'Tiburón sin agua 🦈', trait: 'chaos' },
+            { text: 'Me lo gasté todo en comida/antojitos', short: 'Todo en antojitos 🌮', trait: 'chill' },
+            { text: 'El dinero llega y se va en 2 minutos', short: 'Se fue en 2 minutos 💸', trait: 'survivor' },
+            { text: 'Ahorrando para el 2027 (espero)', short: 'Ahorrando (espero) 🪙', trait: 'god' }
+          ]
+        },
+        {
+          tag: '04 · ENERGÍA DEL AÑO',
+          question: '¿Qué energía trajiste la mayor parte del año?',
+          options: [
+            { text: 'Modo chamba / modo serio', short: 'Modo chamba 💼', trait: 'god' },
+            { text: '"Ya que pase lo que tenga que pasar"', short: 'Que pase lo que pase 🤷', trait: 'survivor' },
+            { text: 'Villano principal de mi propia historia', short: 'Villano principal 😈', trait: 'chaos' },
+            { text: 'Mantenido por la música y el café/refresco', short: 'Café y música ☕🎵', trait: 'chill' }
+          ]
+        },
+        {
+          tag: '05 · AMOR Y DRAMA',
+          question: 'Tu estado sentimental al cerrar el 2026:',
+          options: [
+            { text: 'Enamorado/a y feliz', short: 'Enamorado/a y feliz ❤️', trait: 'god' },
+            { text: 'Soltero/a pero con paz mental', short: 'Soltero/a con paz 🕊️', trait: 'chill' },
+            { text: 'En mi era de "ninguno sirve"', short: 'Era "ninguno sirve" 🚩', trait: 'chaos' },
+            { text: 'Es complicado (ni yo me entiendo)', short: 'Ni yo me entiendo 😵‍💫', trait: 'survivor' }
+          ]
+        },
+        {
+          tag: '06 · GYM Y DIETA',
+          question: 'Tu relación con el ejercicio y la dieta:',
+          options: [
+            { text: 'Pagué el mes y fui 3 días (cuenta)', short: 'Pagué y fui 3 días 🏋️', trait: 'chaos' },
+            { text: 'Mi cardio fue correr porque iba tarde', short: 'Correr por ir tarde 🏃', trait: 'survivor' },
+            { text: 'Modo fitness activado, irreconocible', short: 'Modo fitness 💪', trait: 'god' },
+            { text: 'El lunes sin falta empiezo (en 2027)', short: 'Empiezo el lunes 🗓️', trait: 'chill' }
+          ]
+        },
+        {
+          tag: '07 · HORARIO DE SUEÑO',
+          question: '¿Cómo estuvo tu horario de sueño?',
+          options: [
+            { text: 'A las 3 a.m. viendo reels sin parar', short: '3 a.m. viendo reels 📱', trait: 'chaos' },
+            { text: 'Viviendo a base de siestas de 20 min', short: 'Siestas de 20 min 🛋️', trait: 'survivor' },
+            { text: 'Horario de abuelito: 10 p.m. dormido', short: 'Dormido a las 10 p.m. 🌙', trait: 'god' },
+            { text: '¿Dormir? Eso no se come', short: 'Modo nocturno 🦉', trait: 'chill' }
+          ]
+        },
+        {
+          tag: '08 · VIDA SOCIAL',
+          question: 'Tus salidas con amigos este año:',
+          options: [
+            { text: '"Mañana salimos" y nunca se armó', short: 'Nunca se armó 💀', trait: 'chill' },
+            { text: 'Siempre listo para el chisme y los tacos', short: 'Chisme y tacos 🌮', trait: 'god' },
+            { text: 'Modo ermitaño: mi cama es mi mejor amiga', short: 'Team cama 🛏️', trait: 'survivor' },
+            { text: 'Salí más de lo que mi cartera aguantaba', short: 'Sin presupuesto 🍻', trait: 'chaos' }
+          ]
+        },
+        {
+          tag: '09 · LO MÁS RANDOM',
+          question: 'Lo más real que te pasó en 2026:',
+          options: [
+            { text: 'Experto en resolver todo al último segundo', short: 'Todo al final ⏱️', trait: 'survivor' },
+            { text: 'Conocí gente que mejoró mi año', short: 'Gente increíble 🤝', trait: 'god' },
+            { text: 'Decisión impulsiva que salió bien', short: 'Impulso ganador 🎲', trait: 'chaos' },
+            { text: 'Mi vida parecía serie sin presupuesto', short: 'Serie sin presupuesto 🎬', trait: 'chill' }
+          ]
+        },
+        {
+          tag: '10 · MANIFIESTO 2027',
+          question: '¿Qué manifiestas para el 2027?',
+          options: [
+            { text: 'Mucho dinero y menos estrés', short: 'Dinero y cero estrés 💰', trait: 'god' },
+            { text: 'Salud, viajes y cero dramas', short: 'Salud y viajes ✈️', trait: 'chill' },
+            { text: 'Que se me cumpla ese plan secreto', short: 'Plan secreto 🔒✨', trait: 'chaos' },
+            { text: 'Que el 2027 sea más tranquilo', short: 'Más tranquilidad 🌿', trait: 'survivor' }
+          ]
+        }
+      ];
+
+      const ARCHETYPES = {
+        chaos: {
+          title: '🔥 Desarrollo de Personaje: 99%',
+          subtitle: 'Sobreviviste a los giros de guion más locos del 2026'
+        },
+        survivor: {
+          title: '🏆 Sobreviviente Oficial del 2026',
+          subtitle: 'Contra todo pronóstico, llegaste entero a fin de año'
+        },
+        god: {
+          title: '✨ Protagonista en Modo God',
+          subtitle: 'Cerrando el 2026 con flow y listo para romperla en 2027'
+        },
+        chill: {
+          title: '🕊️ Team Paz Mental & Antojitos',
+          subtitle: 'Sin tanto drama, con música, café y buena vibra'
+        }
+      };
+
+      // ==========================================================
+      // 2. ESTADO Y SONIDO SUTIL (WEB AUDIO API)
+      // ==========================================================
+      let currentIndex = 0;
+      const answers = new Array(QUESTIONS.length).fill(null);
+      let soundEnabled = true;
+      let audioCtx = null;
+      let generatedVideoBlob = null;
+      let generatedVideoExt = 'webm';
+      let generatedVideoMime = 'video/webm';
+      let activeAnimId = null;
+
+      const screens = {
+        intro: document.getElementById('screen-intro'),
+        quiz: document.getElementById('screen-quiz'),
+        result: document.getElementById('screen-result')
+      };
+
+      const progressBarsEl = document.getElementById('progress-bars');
+      const qCounterEl = document.getElementById('q-counter');
+      const qTitleEl = document.getElementById('q-title');
+      const optionsListEl = document.getElementById('options-list');
+      const customInput = document.getElementById('custom-input');
+      const btnCustomSubmit = document.getElementById('btn-custom-submit');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnSound = document.getElementById('btn-sound');
+      const toastEl = document.getElementById('toast');
+
+      const canvas = document.getElementById('story-canvas');
+      const ctx = canvas.getContext('2d');
+      const resultVideo = document.getElementById('result-video');
+      const renderOverlay = document.getElementById('render-overlay');
+      const renderLabel = document.getElementById('render-label');
+      const renderBar = document.getElementById('render-bar');
+      const statusText = document.getElementById('status-text');
+      const archetypeTitleEl = document.getElementById('archetype-title');
+
+      const btnShareWa = document.getElementById('btn-share-wa');
+      const btnDownloadVideo = document.getElementById('btn-download-video');
+      const btnDownloadPng = document.getElementById('btn-download-png');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3400);
+      }
+
+      function playClickSound(freq = 540) {
+        if (!soundEnabled) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.45, audioCtx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.11);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.12);
+        } catch {
+          // Ignorar si el navegador bloquea audio
+        }
+      }
+
+      function vibrateTap() {
+        if (navigator.vibrate) {
+          navigator.vibrate(30);
+        }
+      }
+
+      btnSound.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        btnSound.textContent = soundEnabled ? '🔊 Sonido: ON' : '🔇 Sonido: OFF';
+        btnSound.setAttribute('aria-pressed', String(soundEnabled));
+      });
+
+      // Inicializar barras de progreso
+      function buildProgressBars() {
+        progressBarsEl.style.gridTemplateColumns = `repeat(${QUESTIONS.length}, 1fr)`;
+        progressBarsEl.innerHTML = '';
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const seg = document.createElement('div');
+          seg.className = 'progress-seg';
+          seg.innerHTML = '<div class="progress-fill"></div>';
+          progressBarsEl.appendChild(seg);
+        }
+      }
+
+      function updateProgressBars(idx, completed = false) {
+        const segs = progressBarsEl.querySelectorAll('.progress-seg');
+        segs.forEach((seg, i) => {
+          seg.classList.remove('done', 'active');
+          if (completed || i < idx) seg.classList.add('done');
+          else if (i === idx) seg.classList.add('active');
+        });
+      }
+
+      function showScreen(name) {
+        Object.entries(screens).forEach(([key, el]) => {
+          el.classList.toggle('active', key === name);
+        });
+      }
+
+      // ==========================================================
+      // 3. LÓGICA DEL QUIZ
+      // ==========================================================
+      function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        updateProgressBars(currentIndex);
+        qCounterEl.textContent = `Pregunta ${currentIndex + 1} de ${QUESTIONS.length}`;
+        qTitleEl.textContent = q.question;
+        btnPrev.style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+
+        const currentAns = answers[currentIndex];
+        customInput.value = currentAns && typeof currentAns === 'object' ? currentAns.custom : '';
+
+        optionsListEl.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          if (currentAns === optIdx) btn.classList.add('selected');
+
+          btn.innerHTML = `
+            <span class="opt-letter">${letters[optIdx]}</span>
+            <span>${opt.text}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            vibrateTap();
+            playClickSound(480 + optIdx * 70);
+            answers[currentIndex] = optIdx;
+            btn.classList.add('selected');
+
+            setTimeout(() => {
+              if (currentIndex < QUESTIONS.length - 1) {
+                currentIndex++;
+                renderQuestion();
+              } else {
+                finishQuiz();
+              }
+            }, 190);
+          });
+
+          optionsListEl.appendChild(btn);
+        });
+      }
+
+      function submitCustomAnswer() {
+        const text = customInput.value.trim();
+        if (!text) {
+          showToast('Escribe tu respuesta primero ✍️');
+          customInput.focus();
+          return;
+        }
+        vibrateTap();
+        playClickSound(680);
+        answers[currentIndex] = { custom: text };
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      }
+
+      btnCustomSubmit.addEventListener('click', submitCustomAnswer);
+      customInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitCustomAnswer();
+        }
+      });
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        vibrateTap();
+        playClickSound(600);
+        currentIndex = 0;
+        answers.fill(null);
+        showScreen('quiz');
+        renderQuestion();
+      });
+
+      btnPrev.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          vibrateTap();
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        vibrateTap();
+        if (activeAnimId) cancelAnimationFrame(activeAnimId);
+        if (resultVideo.src) {
+          URL.revokeObjectURL(resultVideo.src);
+          resultVideo.removeAttribute('src');
+        }
+        resultVideo.style.display = 'none';
+        canvas.style.display = 'block';
+        generatedVideoBlob = null;
+        currentIndex = 0;
+        answers.fill(null);
+        showScreen('quiz');
+        renderQuestion();
+      });
+
+      function getAnswerDetails(qIdx) {
+        const ans = answers[qIdx];
+        if (ans && typeof ans === 'object' && ans.custom) {
+          return { short: `✍️ ${ans.custom}`, trait: 'survivor' };
+        }
+        const idx = typeof ans === 'number' ? ans : 0;
+        return QUESTIONS[qIdx].options[idx];
+      }
+
+      // Calcular arquetipo dominante
+      function computeArchetype() {
+        const counts = { chaos: 0, survivor: 0, god: 0, chill: 0 };
+        QUESTIONS.forEach((_, qIdx) => {
+          const { trait } = getAnswerDetails(qIdx);
+          counts[trait]++;
+        });
+        let best = 'survivor';
+        let max = -1;
+        for (const [k, v] of Object.entries(counts)) {
+          if (v > max) {
+            max = v;
+            best = k;
+          }
+        }
+        return ARCHETYPES[best];
+      }
+
+      // ==========================================================
+      // 4. RENDERIZADO ANIMADO 1080x1920 + GRABACIÓN DE VIDEO
+      // ==========================================================
+      function drawRoundedRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      function wrapLines(c, text, maxWidth) {
+        const words = text.split(' ');
+        const lines = [];
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? `${line} ${words[i]}` : words[i];
+          if (c.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      // Partículas ligeras para el canvas 1080x1920
+      const bgParticles = Array.from({ length: 56 }, () => ({
+        x: Math.random() * 1080,
+        y: Math.random() * 1920,
+        r: Math.random() * 3.5 + 1.5,
+        vy: -(Math.random() * 0.95 + 0.35),
+        alpha: Math.random() * 0.55 + 0.25,
+        color: ['#f5cc66', '#ff6b9d', '#5ce1e6', '#ffffff'][Math.floor(Math.random() * 4)]
+      }));
+
+      // Calcular métricas y gráfica de 12 meses según sus respuestas
+      function computeYearMetrics() {
+        const traitScore = { chaos: 90, survivor: 66, chill: 36, god: 14 };
+        const traitHeight = { chaos: 18, survivor: 42, chill: 72, god: 92 };
+        let totalChaos = 0;
+
+        const innerPoints = QUESTIONS.map((_, qIdx) => {
+          const ans = answers[qIdx];
+          const idx = typeof ans === 'number' ? ans : 2;
+          const { trait } = getAnswerDetails(qIdx);
+          totalChaos += traitScore[trait];
+          // Variación sutil para que la línea se vea orgánica
+          const wave = ((qIdx * 17 + idx * 13) % 15) - 7;
+          return Math.max(10, Math.min(95, traitHeight[trait] + wave));
+        });
+
+        const jodidezPct = Math.max(12, Math.min(96, Math.round(totalChaos / QUESTIONS.length)));
+        const firstVal = Math.max(18, Math.min(92, Math.round((innerPoints[0] + 62) / 2)));
+        const lastVal = Math.max(35, Math.min(96, Math.round((innerPoints[9] + 74) / 2)));
+        const monthlyPoints = [firstVal, ...innerPoints, lastVal];
+
+        let minIdx = 1;
+        for (let i = 1; i < monthlyPoints.length - 1; i++) {
+          if (monthlyPoints[i] < monthlyPoints[minIdx]) minIdx = i;
+        }
+
+        let badgeText = `✨ CAOS: ${jodidezPct}% (MODO GOD)`;
+        let badgeColor = '#5ce1e6';
+        if (jodidezPct >= 70) {
+          badgeText = `💀 JODIDEZ: ${jodidezPct}% (CRÍTICO)`;
+          badgeColor = '#ff6b9d';
+        } else if (jodidezPct >= 45) {
+          badgeText = `😅 CAOS: ${jodidezPct}% (SOBREVIVIENTE)`;
+          badgeColor = '#f5cc66';
+        }
+
+        return { jodidezPct, monthlyPoints, minIdx, badgeText, badgeColor };
+      }
+
+      const MONTHS_SHORT = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+
+      function drawStoryFrame(elapsedMs, archetype, metrics) {
+        const t = elapsedMs / 1000;
+        const W = 1080;
+        const H = 1920;
+
+        ctx.setTransform(2 / 3, 0, 0, 2 / 3, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        // Fondo degradado nocturno directo (sin offscreen canvas para evitar artefactos en Android)
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#090f26');
+        bg.addColorStop(0.5, '#070b1b');
+        bg.addColorStop(1, '#120a24');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Halos de color suaves
+        const glow1 = ctx.createRadialGradient(220, 260, 20, 220, 260, 420);
+        glow1.addColorStop(0, 'rgba(255, 107, 157, 0.22)');
+        glow1.addColorStop(1, 'rgba(255, 107, 157, 0)');
+        ctx.fillStyle = glow1;
+        ctx.fillRect(0, 0, W, H);
+
+        const glow2 = ctx.createRadialGradient(860, 1580, 20, 860, 1580, 460);
+        glow2.addColorStop(0, 'rgba(245, 204, 102, 0.20)');
+        glow2.addColorStop(1, 'rgba(245, 204, 102, 0)');
+        ctx.fillStyle = glow2;
+        ctx.fillRect(0, 0, W, H);
+
+        // Partículas flotantes
+        for (let i = 0; i < bgParticles.length; i++) {
+          const p = bgParticles[i];
+          p.y += p.vy * 1.6;
+          if (p.y < -10) {
+            p.y = H + 10;
+            p.x = Math.random() * W;
+          }
+          ctx.globalAlpha = p.alpha * (0.75 + 0.25 * Math.sin(t * 2.5 + i));
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Encabezado superior
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#5ce1e6';
+        ctx.font = '700 30px Outfit, sans-serif';
+        ctx.fillText('✨  MI 2026 EN RESUMEN  ✨', W / 2, 82);
+
+        const titleGrad = ctx.createLinearGradient(240, 100, 840, 180);
+        titleGrad.addColorStop(0, '#fff5cc');
+        titleGrad.addColorStop(0.5, '#f5cc66');
+        titleGrad.addColorStop(1, '#ff8fb1');
+        ctx.fillStyle = titleGrad;
+        ctx.font = '800 74px Outfit, sans-serif';
+        ctx.fillText('2026 → 2027', W / 2, 162);
+
+        // Pill de arquetipo
+        drawRoundedRect(ctx, 110, 190, 860, 66, 33);
+        ctx.fillStyle = 'rgba(245, 204, 102, 0.14)';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(245, 204, 102, 0.55)';
+        ctx.stroke();
+
+        ctx.fillStyle = '#fff0b3';
+        ctx.font = '700 31px Outfit, sans-serif';
+        ctx.fillText(archetype.title, W / 2, 234);
+
+        // ==========================================================
+        // GRÁFICA ANIMADA DE PUNTOS Y LÍNEA (QUÉ TAN JODIDO ESTUVO)
+        // ==========================================================
+        const chartCardX = 54;
+        const chartCardY = 282;
+        const chartCardW = W - 108;
+        const chartCardH = 368;
+
+        drawRoundedRect(ctx, chartCardX, chartCardY, chartCardW, chartCardH, 28);
+        ctx.fillStyle = 'rgba(14, 22, 48, 0.88)';
+        ctx.fill();
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = 'rgba(255, 107, 157, 0.36)';
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f8f6f0';
+        ctx.font = '700 25px Outfit, sans-serif';
+        ctx.fillText('📉 QUÉ TAN JODIDO ESTUVO TU 2026', chartCardX + 28, chartCardY + 48);
+
+        const badgeReveal = Math.min(1, Math.max(0, (t - 0.3) / 1.4));
+        const animPct = Math.round(metrics.jodidezPct * badgeReveal);
+        const dynamicBadge = metrics.badgeText.replace(`${metrics.jodidezPct}%`, `${animPct}%`);
+
+        drawRoundedRect(ctx, chartCardX + chartCardW - 365, chartCardY + 18, 338, 44, 22);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = metrics.badgeColor;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = metrics.badgeColor;
+        ctx.font = '800 21px Outfit, sans-serif';
+        ctx.fillText(dynamicBadge, chartCardX + chartCardW - 196, chartCardY + 47);
+
+        const plotX = chartCardX + 108;
+        const plotY = chartCardY + 92;
+        const plotW = chartCardW - 144;
+        const plotH = 205;
+
+        ctx.textAlign = 'right';
+        ctx.font = '700 18px Outfit, sans-serif';
+        ctx.fillStyle = '#5ce1e6';
+        ctx.fillText('GOD ✨', plotX - 16, plotY + 18);
+        ctx.fillStyle = '#f5cc66';
+        ctx.fillText('NORMAL', plotX - 16, plotY + plotH / 2 + 6);
+        ctx.fillStyle = '#ff6b9d';
+        ctx.fillText('JODIDO 💀', plotX - 16, plotY + plotH - 4);
+
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([6, 8]);
+        [0, 0.5, 1].forEach((ratio) => {
+          const ly = plotY + plotH * ratio;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.beginPath();
+          ctx.moveTo(plotX, ly);
+          ctx.lineTo(plotX + plotW, ly);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        const pts = metrics.monthlyPoints.map((val, idx) => ({
+          x: plotX + (idx / 11) * plotW,
+          y: plotY + plotH - (val / 100) * plotH,
+          val
+        }));
+
+        const drawProgress = Math.max(0, Math.min(1, (t - 0.4) / 3.2));
+        const maxFloatIdx = drawProgress * (pts.length - 1);
+        const fullCount = Math.floor(maxFloatIdx);
+        const frac = maxFloatIdx - fullCount;
+
+        if (drawProgress > 0) {
+          const visiblePts = pts.slice(0, fullCount + 1);
+          if (fullCount < pts.length - 1 && frac > 0) {
+            const p0 = pts[fullCount];
+            const p1 = pts[fullCount + 1];
+            visiblePts.push({
+              x: p0.x + (p1.x - p0.x) * frac,
+              y: p0.y + (p1.y - p0.y) * frac,
+              val: p0.val + (p1.val - p0.val) * frac
+            });
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(visiblePts[0].x, plotY + plotH);
+          visiblePts.forEach((p) => ctx.lineTo(p.x, p.y));
+          ctx.lineTo(visiblePts[visiblePts.length - 1].x, plotY + plotH);
+          ctx.closePath();
+          const areaGrad = ctx.createLinearGradient(0, plotY, 0, plotY + plotH);
+          areaGrad.addColorStop(0, 'rgba(92, 225, 230, 0.28)');
+          areaGrad.addColorStop(0.6, 'rgba(245, 204, 102, 0.14)');
+          areaGrad.addColorStop(1, 'rgba(255, 107, 157, 0.04)');
+          ctx.fillStyle = areaGrad;
+          ctx.fill();
+
+          const lineGrad = ctx.createLinearGradient(plotX, 0, plotX + plotW, 0);
+          lineGrad.addColorStop(0, '#5ce1e6');
+          lineGrad.addColorStop(0.5, '#f5cc66');
+          lineGrad.addColorStop(1, '#ff6b9d');
+          ctx.strokeStyle = lineGrad;
+          ctx.lineWidth = 5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          visiblePts.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.stroke();
+
+          for (let i = 0; i <= fullCount; i++) {
+            const p = pts[i];
+            const dotPulse = 1 + 0.18 * Math.sin(t * 4.5 - i * 0.6);
+            const dotColor = p.val >= 65 ? '#5ce1e6' : p.val >= 40 ? '#f5cc66' : '#ff6b9d';
+
+            ctx.fillStyle = dotColor;
+            ctx.globalAlpha = 0.28;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 13 * dotPulse, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = dotColor;
+            ctx.stroke();
+          }
+
+          if (fullCount >= metrics.minIdx) {
+            const worst = pts[metrics.minIdx];
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ff8fb1';
+            ctx.font = '800 19px Outfit, sans-serif';
+            ctx.fillText('Aquí casi valgo 💀', Math.max(plotX + 95, Math.min(plotX + plotW - 95, worst.x)), Math.min(plotY + plotH - 12, worst.y + 30));
+          }
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#b5bdd4';
+        ctx.font = '700 20px Outfit, sans-serif';
+        MONTHS_SHORT.forEach((m, idx) => {
+          ctx.fillText(m, pts[idx].x, plotY + plotH + 38);
+        });
+
+        // ==========================================================
+        // GRID 2x5 DE LAS 10 RESPUESTAS MEME
+        // ==========================================================
+        const marginX = 54;
+        const gapX = 24;
+        const gapY = 18;
+        const cardW = (W - marginX * 2 - gapX) / 2; // 474px
+        const cardH = 186;
+        const startY = 678;
+
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          const x = marginX + col * (cardW + gapX);
+          const y = startY + row * (cardH + gapY);
+
+          // Aparición escalonada después de que arranca la gráfica (1.8s -> 6.5s)
+          const appearStart = 1.8 + i * 0.44;
+          const progress = Math.max(0, Math.min(1, (t - appearStart) / 0.42));
+          const ease = 1 - Math.pow(1 - progress, 3);
+
+          ctx.save();
+          ctx.globalAlpha = ease;
+          const scale = 0.92 + 0.08 * ease;
+          ctx.translate(x + cardW / 2, y + cardH / 2);
+          ctx.scale(scale, scale);
+          ctx.translate(-(x + cardW / 2), -(y + cardH / 2));
+
+          // Tarjeta
+          drawRoundedRect(ctx, x, y, cardW, cardH, 24);
+          ctx.fillStyle = 'rgba(18, 27, 56, 0.86)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(245, 204, 102, 0.34)' : 'rgba(92, 225, 230, 0.30)';
+          ctx.stroke();
+
+          // Etiqueta de categoría
+          ctx.textAlign = 'left';
+          ctx.fillStyle = i % 2 === 0 ? '#f5cc66' : '#5ce1e6';
+          ctx.font = '700 20px Outfit, sans-serif';
+          ctx.fillText(QUESTIONS[i].tag, x + 22, y + 40);
+
+          // Respuesta elegida (predefinida o personalizada)
+          const answerText = getAnswerDetails(i).short;
+          ctx.fillStyle = '#f8f6f0';
+          ctx.font = '700 28px Outfit, sans-serif';
+          const lines = wrapLines(ctx, answerText, cardW - 44);
+          const lineHeight = 35;
+          const textStartY = y + 88 + (lines.length === 1 ? 18 : 0);
+          lines.slice(0, 3).forEach((ln, lIdx) => {
+            ctx.fillText(ln, x + 22, textStartY + lIdx * lineHeight);
+          });
+
+          ctx.restore();
+        }
+
+        // Pie / CTA final
+        const pulse = 0.88 + 0.12 * Math.sin(t * 3.2);
+        ctx.globalAlpha = pulse;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fff0b3';
+        ctx.font = '800 35px Outfit, sans-serif';
+        ctx.fillText('Listo para el 2027 ✨ ¿Y el tuyo cómo estuvo?', W / 2, 1745);
+
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = '#b5bdd4';
+        ctx.font = '600 25px Outfit, sans-serif';
+        ctx.fillText('🎵 Sube este resumen a tu estado de WhatsApp con música', W / 2, 1805);
+        ctx.globalAlpha = 1;
+      }
+
+      function pickSupportedMimeType() {
+        if (typeof MediaRecorder === 'undefined') return null;
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (isIOS) {
+          // En iOS Safari, omitir mimeType deja que use su codificador MP4 nativo
+          return { mime: '', ext: 'mp4' };
+        }
+        const candidates = [
+          { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4' },
+          { mime: 'video/mp4;codecs=avc1', ext: 'mp4' },
+          { mime: 'video/mp4', ext: 'mp4' },
+          { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+          { mime: 'video/webm', ext: 'webm' }
+        ];
+        for (const c of candidates) {
+          if (MediaRecorder.isTypeSupported(c.mime)) return c;
+        }
+        return { mime: '', ext: 'webm' };
+      }
+
+      function finishQuiz() {
+        updateProgressBars(QUESTIONS.length, true);
+        showScreen('result');
+
+        const archetype = computeArchetype();
+        const metrics = computeYearMetrics();
+        archetypeTitleEl.textContent = archetype.title;
+
+        generatedVideoBlob = null;
+        btnShareWa.disabled = true;
+        btnDownloadVideo.disabled = true;
+        resultVideo.style.display = 'none';
+        canvas.style.display = 'block';
+        renderOverlay.classList.remove('hidden');
+        renderBar.style.width = '0%';
+        renderLabel.textContent = 'Creando video... 0%';
+        statusText.textContent = 'Generando tu video vertical de 15s (720×1280 HD)...';
+
+        const durationMs = 15000;
+        const mimeInfo = pickSupportedMimeType();
+        const canRecord = Boolean(mimeInfo && typeof canvas.captureStream === 'function');
+
+        function fallbackToImage(reasonMsg) {
+          drawStoryFrame(durationMs, archetype, metrics);
+          generatedVideoBlob = null;
+          resultVideo.style.display = 'none';
+          canvas.style.display = 'block';
+          renderOverlay.classList.add('hidden');
+          btnDownloadVideo.disabled = true;
+          btnShareWa.disabled = false;
+          statusText.textContent = reasonMsg;
+        }
+
+        if (!canRecord) {
+          fallbackToImage('¡Imagen HD lista! Tu navegador no soporta grabar video, pero puedes compartir la imagen en WhatsApp con música.');
+          return;
+        }
+
+        try {
+          const stream = canvas.captureStream(24);
+          const recorderOptions = mimeInfo.mime
+            ? { mimeType: mimeInfo.mime, videoBitsPerSecond: 2_000_000 }
+            : { videoBitsPerSecond: 2_000_000 };
+
+          const recorder = new MediaRecorder(stream, recorderOptions);
+          const chunks = [];
+          generatedVideoExt = mimeInfo.ext;
+          generatedVideoMime = mimeInfo.mime || `video/${mimeInfo.ext}`;
+
+          recorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
+
+          recorder.onstop = () => {
+            const candidateBlob = new Blob(chunks, { type: generatedVideoMime });
+            if (candidateBlob.size < 20000) {
+              fallbackToImage('Tu celular bloqueó el video, pero ya tienes tu imagen HD lista para subir a WhatsApp con música.');
+              return;
+            }
+
+            const videoUrl = URL.createObjectURL(candidateBlob);
+            let settled = false;
+
+            const verifyTimer = setTimeout(() => {
+              if (settled) return;
+              settled = true;
+              URL.revokeObjectURL(videoUrl);
+              fallbackToImage('Tu navegador no pudo reproducir el video, pero puedes compartir o guardar la imagen HD.');
+            }, 2500);
+
+            resultVideo.onloadeddata = () => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(verifyTimer);
+              if (resultVideo.videoWidth === 0) {
+                URL.revokeObjectURL(videoUrl);
+                fallbackToImage('Tu navegador no pudo reproducir el video, pero puedes compartir o guardar la imagen HD.');
+                return;
+              }
+              generatedVideoBlob = candidateBlob;
+              resultVideo.style.display = 'block';
+              canvas.style.display = 'none';
+              renderOverlay.classList.add('hidden');
+              btnShareWa.disabled = false;
+              btnDownloadVideo.disabled = false;
+              statusText.textContent = generatedVideoExt === 'webm'
+                ? '¡Video listo! Nota: en Android .webm, WhatsApp suele recortarlo a 1s; usa "Compartir en estado" para mandar la imagen HD completa con música.'
+                : '¡Video de 15s listo! Compártelo en tu estado de WhatsApp y agrégale música.';
+              playClickSound(760);
+            };
+
+            resultVideo.onerror = () => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(verifyTimer);
+              URL.revokeObjectURL(videoUrl);
+              fallbackToImage('Tu navegador no pudo reproducir el video, pero puedes compartir o guardar la imagen HD.');
+            };
+
+            resultVideo.src = videoUrl;
+            resultVideo.load();
+          };
+
+          recorder.start();
+          const startTime = performance.now();
+
+          function step(now) {
+            const elapsed = now - startTime;
+            const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
+            renderBar.style.width = `${pct}%`;
+            renderLabel.textContent = `Creando video... ${pct}%`;
+
+            drawStoryFrame(elapsed, archetype, metrics);
+
+            if (elapsed < durationMs) {
+              activeAnimId = requestAnimationFrame(step);
+            } else {
+              drawStoryFrame(durationMs, archetype, metrics);
+              setTimeout(() => {
+                if (recorder.state !== 'inactive') {
+                  if (typeof recorder.requestData === 'function') recorder.requestData();
+                  recorder.stop();
+                }
+              }, 80);
+            }
+          }
+
+          activeAnimId = requestAnimationFrame(step);
+        } catch {
+          drawStoryFrame(durationMs, archetype, metrics);
+          renderOverlay.classList.add('hidden');
+          statusText.textContent = '¡Imagen 9:16 lista! Descárgala o compártela en WhatsApp.';
+          btnShareWa.disabled = false;
+        }
+      }
+
+      // ==========================================================
+      // 5. DESCARGAR Y COMPARTIR EN WHATSAPP
+      // ==========================================================
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+
+      function getCanvasPngBlob() {
+        return new Promise((resolve) => {
+          canvas.toBlob((blob) => resolve(blob), 'image/png');
+        });
+      }
+
+      btnDownloadVideo.addEventListener('click', () => {
+        if (!generatedVideoBlob) return;
+        triggerDownload(generatedVideoBlob, `mi-2026-en-resumen.${generatedVideoExt}`);
+        showToast('Video guardado en tus descargas 🎬');
+      });
+
+      btnDownloadPng.addEventListener('click', async () => {
+        const blob = await getCanvasPngBlob();
+        if (!blob) return;
+        triggerDownload(blob, 'mi-2026-en-resumen.png');
+        showToast('Imagen 1080×1920 guardada 🖼️');
+      });
+
+      btnShareWa.addEventListener('click', async () => {
+        const archetype = computeArchetype();
+        const shareText = `✨ Mi 2026 en resumen: ${archetype.title} — Listo para el 2027 🥂`;
+
+        let fileToShare = null;
+        // Solo enviamos video directo a WhatsApp si es MP4 real; si es .webm (que WhatsApp recorta a 1s)
+        // o si no hay video, enviamos la imagen HD 9:16 para que se vea completa y con música.
+        if (generatedVideoBlob && generatedVideoExt === 'mp4') {
+          fileToShare = new File(
+            [generatedVideoBlob],
+            'mi-2026-en-resumen.mp4',
+            { type: 'video/mp4' }
+          );
+        } else {
+          const pngBlob = await getCanvasPngBlob();
+          if (pngBlob) {
+            fileToShare = new File([pngBlob], 'mi-2026-en-resumen.png', { type: 'image/png' });
+          }
+        }
+
+        // 1) En móvil (HTTPS o localhost), abrir menú nativo para elegir WhatsApp -> Mi estado
+        if (fileToShare && navigator.share && (!navigator.canShare || navigator.canShare({ files: [fileToShare] }))) {
+          try {
+            await navigator.share({
+              files: [fileToShare],
+              title: 'Mi 2026 en Resumen ✨',
+              text: shareText
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        // 2) Respaldo (PC o archivo abierto localmente file://):
+        // Descarga completa primero y luego abre WhatsApp
+        if (generatedVideoBlob) {
+          triggerDownload(generatedVideoBlob, `mi-2026-en-resumen.${generatedVideoExt}`);
+        } else {
+          const pngBlob = await getCanvasPngBlob();
+          if (pngBlob) triggerDownload(pngBlob, 'mi-2026-en-resumen.png');
+        }
+
+        const msg = !window.isSecureContext
+          ? 'Video descargado. Para abrir WhatsApp directo con el archivo desde el navegador, súbelo a HTTPS (Netlify/GitHub Pages).'
+          : 'Video descargado completo. En WhatsApp ve a "Estados" → "Mi estado" y selecciona el video 🎵';
+        showToast(msg);
+
+        setTimeout(() => {
+          const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }, 700);
+      });
+
+      buildProgressBars();
+    })();
+  </script>
+</body>
+</html>
